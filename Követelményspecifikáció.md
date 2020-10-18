@@ -1,14 +1,14 @@
-Szerzők:
+### Szerzők:
 
-Bakai István Bálint
+* Bakai István Bálint
 
-Bodnár Kevin
+* Bodnár Kevin
 
-Gonda-Nagy Anetta
+* Gonda-Nagy Anetta
 
-Kozák Ágota Boglárka
+* Kozák Ágota Boglárka
 
-Peterle István Soma
+* Peterle István Soma
 
 BUDAPEST, 2020
 
