@@ -133,7 +133,7 @@ követelményeket határozhatjuk meg.
     -   Csak az adminisztrátorok jogosultak az összes hirdetés (CAFF
         fájl) módosításához.
 
-![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/dataflow1.png)
+![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/dataflow_basic.png)
 
 -   Elérhetőség (availability)
 
@@ -230,7 +230,7 @@ A rendszer üzemeltetéséhez szükséges logikai assetek:
 -   Adatbázis (a file-ok tárolására, erre felhőszolgáltatást fogunk
     igénybe venni)
 
-![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/dataflow2.png)
+![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/dataflow_detailed.png)
 
 ### Támadó modell kidolgozása
 
