@@ -383,15 +383,15 @@ A rendszer viselkedése
 
 A rendszer viselkedésének tervezéséhez szekvencia diagramokat készítünk.
 
--   Regisztráció
+### Regisztráció
 
 ![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/regisztracio.png)
 
--   Bejelentkezés
+### Bejelentkezés
 
 ![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/bejelentkezes.png)
 
--   Kérés feldolgozható-e? (bejelentkezett felhasználó indította-e a kérést)
+### Kérés feldolgozható-e? (bejelentkezett felhasználó indította-e a kérést)
 
 ![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/request.png)
 
@@ -402,47 +402,47 @@ látható a fenti diagramon), így a továbbiakban ezt nem jelöljük. A
 felhasználó által indított kéréseket a webszerver felé jelöljük, mert
 fontosak a szekvencia diagramok érthetőségének szempontjából.
 
--   Felhasználói adatok lekérdezése
+### Felhasználói adatok lekérdezése
 
 ![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/felhasznaloiadatok_lekerdezes.png)
 
--   Felhasználói adatok módosítása
+### Felhasználói adatok módosítása
 
 ![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/felhasznaloiadatok_modositas.png)
 
--   Felhasználói fiók törlése
+### Felhasználói fiók törlése
 
 ![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/fioktorles2.png)
 
--   Hirdetés létrehozása
+### Hirdetés létrehozása
 
 ![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/hirdetes_letrehozasa.png)
 
--   Hirdetés módosítása, törlése
+### Hirdetés módosítása, törlése
 
 ![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/hirdetes_modositas_es_torles.png)
 
--   Hirdetések listázása
+### Hirdetések listázása
 
 ![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/hirdetes_listazas.png)
 
--   Hirdetés megtekintése
+### Hirdetés megtekintése
 
 ![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/hirdetes_megtekintes.png)
 
--   Hirdetéshez megjegyzés fűzése
+### Hirdetéshez megjegyzés fűzése
 
 ![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/hirdetes_hozzaszolas.png)
 
--   CAFF fájl feltöltése
+### CAFF fájl feltöltése
 
 ![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/caff_fel.png)
 
--   CAFF fájl letöltése
+### CAFF fájl letöltése
 
 ![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/caff_le.png)
 
--   Kijelentkezés
+### Kijelentkezés
 
 ![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/kijelentkezes_reszletes.png)
 
