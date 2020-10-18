@@ -59,8 +59,6 @@ Követelmények:
     -   a rendszerben legyen adminisztrátor felhasználó, aki tud
         adatokat módosítani, törölni
 
-![](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/usecase1.png)
-
 -   Szerver oldali funkciókövetelmények
 
     -   CAFF feldolgozási képesség
@@ -92,6 +90,8 @@ felkészíteni. A legfontosabbakat az 1.ábra foglalja össze.
     (letöltése), keresése és hozzászólás egy létező hirdetéshez.
 
 -   Az adminisztrátorok feladata az adatok módosítása és törlése.
+
+![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/usecase1.png)
 
 Biztonsági követelmények és célok
 ---------------------------------
@@ -133,6 +133,8 @@ követelményeket határozhatjuk meg.
     -   Csak az adminisztrátorok jogosultak az összes hirdetés (CAFF
         fájl) módosításához.
 
+![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/dataflow1.png)
+
 -   Elérhetőség (availability)
 
     -   Az adminisztrátorok bármikor törölhetnek hirdetéseket (CAFF
@@ -155,6 +157,8 @@ A követelmények ismeretében meghatározhatjuk a megvalósítandó biztonsági
 célokat. Ilyen cél például a biztonságos adattárolás, a naplózás, a
 szerepkör alapú hozzáférés-védelem, valamint a felhasználói fiókok
 menedzsmentje.
+
+![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/usecase2.png)
 
 Threat assesment
 ----------------
@@ -181,6 +185,8 @@ bejelentkezés, regisztráció, hirdetés törlése, személyes adat vagy
 hirdetés módosítása. A felhasználókhoz kapcsolódó use-case-eket a
 következő ábra foglalja össze.
 
+![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/usecase_user.png)
+
 Az ***adminisztrátorok*** számára biztosítanunk kell a következő
 funkciókat:
 
@@ -195,6 +201,8 @@ funkciókat:
 Mindezeken kívül az adminisztrátoroknak a rendszer használatához be kell
 jelentkezniük. Az adminisztrátorok use-case-eit a következő ábra
 foglalja össze:
+
+![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/usecase_admin.png)
 
 Ezek alapján az emberi assetek a következők:
 
@@ -221,6 +229,8 @@ A rendszer üzemeltetéséhez szükséges logikai assetek:
 
 -   Adatbázis (a file-ok tárolására, erre felhőszolgáltatást fogunk
     igénybe venni)
+
+![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/dataflow2.png)
 
 ### Támadó modell kidolgozása
 
@@ -366,6 +376,8 @@ A rendszer struktúrája
 -   CAFF fájl letöltése: Ezen az interfészen keresztül lehet elérni a
     feltöltött CAFF fájlokat.
 
+![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/system_architecture.png)
+
 A rendszer viselkedése
 ----------------------
 
@@ -373,9 +385,15 @@ A rendszer viselkedésének tervezéséhez szekvencia diagramokat készítünk.
 
 -   Regisztráció
 
+![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/regisztracio.png)
+
 -   Bejelentkezés
 
+![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/bejelentkezes.png)
+
 -   Kérés feldolgozható-e? (bejelentkezett felhasználó indította-e a kérést)
+
+![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/request.png)
 
 A diagramok átláthatóságának érdekében a továbbiakban feltételezzük,
 hogy a felhasználótól a webszerverhez érkező kérések után a webszerver
@@ -386,25 +404,47 @@ fontosak a szekvencia diagramok érthetőségének szempontjából.
 
 -   Felhasználói adatok lekérdezése
 
+![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/felhasznaloiadatok_lekerdezes.png)
+
 -   Felhasználói adatok módosítása
+
+![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/felhasznaloiadatok_modositas.png)
 
 -   Felhasználói fiók törlése
 
+![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/fioktorles2.png)
+
 -   Hirdetés létrehozása
+
+![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/hirdetes_letrehozasa.png)
 
 -   Hirdetés módosítása, törlése
 
+![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/hirdetes_modositas_es_torles.png)
+
 -   Hirdetések listázása
+
+![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/hirdetes_listazas.png)
 
 -   Hirdetés megtekintése
 
+![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/hirdetes_megtekintes.png)
+
 -   Hirdetéshez megjegyzés fűzése
+
+![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/hirdetes_hozzaszolas.png)
 
 -   CAFF fájl feltöltése
 
+![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/caff_fel.png)
+
 -   CAFF fájl letöltése
 
+![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/caff_le.png)
+
 -   Kijelentkezés
+
+![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/kijelentkezes_reszletes.png)
 
 Tesztelési terv
 ===============
