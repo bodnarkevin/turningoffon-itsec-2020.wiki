@@ -373,15 +373,14 @@ A rendszer viselkedésének tervezéséhez szekvencia diagramokat készítünk.
 
 -   Bejelentkezés
 
--   Kérés feldolgozható-e? (bejelentkezett felhasználó indította-e a
-    > kérést)
+-   Kérés feldolgozható-e? (bejelentkezett felhasználó indította-e a kérést)
 
-> A diagramok átláthatóságának érdekében a továbbiakban feltételezzük,
-> hogy a felhasználótól a webszerverhez érkező kérések után a webszerver
-> ellenőrzi, hogy bejelentkezett felhasználó küldte-e a kérést (ez
-> látható a fenti diagramon), így a továbbiakban ezt nem jelöljük. A
-> felhasználó által indított kéréseket a webszerver felé jelöljük, mert
-> fontosak a szekvencia diagramok érthetőségének szempontjából.
+A diagramok átláthatóságának érdekében a továbbiakban feltételezzük,
+hogy a felhasználótól a webszerverhez érkező kérések után a webszerver
+ellenőrzi, hogy bejelentkezett felhasználó küldte-e a kérést (ez
+látható a fenti diagramon), így a továbbiakban ezt nem jelöljük. A
+felhasználó által indított kéréseket a webszerver felé jelöljük, mert
+fontosak a szekvencia diagramok érthetőségének szempontjából.
 
 -   Felhasználói adatok lekérdezése
 
