@@ -469,6 +469,6 @@ Valgrind-ot, illetve AFL-t fuzzolásra.
 
 Frontend oldalon követni fogjuk a keretrendszer (Angular) által ajánlott
 "security guideline"-okat.
-([[https://angular.io/guide/security]{.ul}](https://angular.io/guide/security)),
+([https://angular.io/guide/security](https://angular.io/guide/security)),
 backenden pedig a .NET-es Microsoft secure coding guideline-okat
-([[https://docs.microsoft.com/en-us/dotnet/standard/security/secure-coding-guidelines]{.ul}](https://docs.microsoft.com/en-us/dotnet/standard/security/secure-coding-guidelines)).
+([https://docs.microsoft.com/en-us/dotnet/standard/security/secure-coding-guidelines](https://docs.microsoft.com/en-us/dotnet/standard/security/secure-coding-guidelines)).
