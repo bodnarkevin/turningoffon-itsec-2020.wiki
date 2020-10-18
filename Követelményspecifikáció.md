@@ -59,6 +59,8 @@ Követelmények:
     -   a rendszerben legyen adminisztrátor felhasználó, aki tud
         adatokat módosítani, törölni
 
+![](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/usecase1.png)
+
 -   Szerver oldali funkciókövetelmények
 
     -   CAFF feldolgozási képesség
