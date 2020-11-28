@@ -34,11 +34,11 @@ Követelmények:
 
 # Biztonsági funkciók
 
-## Parser biztonsági funciói
+## Parser biztonsági funkciói
 
-## A backend biztonsági funciói
+## A backend biztonsági funkciói
 
-## A frontend biztonsági funciói
+## A frontend biztonsági funkciói
 
 # Tesztelés
 
