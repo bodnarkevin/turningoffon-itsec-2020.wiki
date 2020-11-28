@@ -40,6 +40,12 @@ Követelmények:
 
 ## A frontend biztonsági funkciói
 
+### Felhasználók kezelése
+
+A felhasználók biztonságos azonosítása érdekében az [angular-oauth2-oidc](https://www.npmjs.com/package/angular-oauth2-oidc) csomagot használtuk.
+
+### CAFF fájlok kezelése
+
 # Tesztelés
 
 ## A Parser tesztelése
