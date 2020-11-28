@@ -31,6 +31,52 @@ Követelmények:
     - vagy egy webes vagy iOS vagy Android implementáció
 
 # Az alkalmazás felépítése
+A rendszer struktúrája
+----------------------
+
+-   Felhasználói fiók létrehozása: Ezen az interfészen keresztül
+    regisztrálhat egy új felhasználó az alkalmazásba.
+
+-   Bejelentkezés: A már regisztrált felhasználók ezen az interfészen
+    keresztül tudnak bejelentkezni az alkalmazásba.
+
+-   Felhasználói adatok lekérdezése: A felhasználók ezen az interfészen
+    keresztül tudják a személyes adataikat lekérdezni.
+
+-   Felhasználói adatok módosítása: A felhasználók ezen az interfészen
+    keresztül tudják módosítani a saját adataikat és jelszavukat.
+
+-   Felhasználói fiók törlése: A felhasználó ezen az interfészen
+    keresztül törölheti a saját fiókját vagy egy adminisztrátor
+    törölheti bárkiét.
+
+-   Hirdetés létrehozása: Ezen az interfészen lehetséges új hirdetés
+    létrehozása a felhasználók számára.
+
+-   Hirdetés módosítása: Ezen az interfészen keresztül lehetséges egy
+    hirdetés adatainak módosítása a létrehozó vagy egy adminisztrátor
+    számára.
+
+-   Hirdetések listázása: Ezen az interfészen keresztül lehetséges a
+    feltöltött hirdetések listázása, keresése a többi felhasználónak
+
+-   Hirdetés törlése: Ezen az interfészen keresztül lehetséges egy
+    hirdetés törlése a létrehozója vagy egy adminisztrátor által.
+
+-   Hirdetés megtekintése: A felhasználó ezen keresztül tekintheti meg
+    egy konkrét hirdetés részletes adatait.
+
+-   Hozzászólás: A felhasználó egy megjegyzést küld a hirdetéshez, mely
+    utána látható a többi felhasználó által is.
+
+-   CAFF fájl feltöltése: Egy hirdetés létrehozásakor ezen az
+    interfészen lehetséges a CAFF fájlok feltöltése.
+
+-   CAFF fájl letöltése: Ezen az interfészen keresztül lehet elérni a
+    feltöltött CAFF fájlokat.
+
+![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/system_architecture.png)
+
 
 # Biztonsági funkciók
 
