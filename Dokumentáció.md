@@ -97,6 +97,15 @@ Különböző funkciók szintén jogosultsághoz vannak kötve, pl.: felhasznál
 
 ### CAFF fájlok kezelése
 
+Részletes nézetben szerkesztés, törlés
+
+Az oldalt használók vagy általános felhasználók, vagy admin jogosultságú felhasználók lehetnek, azonban a caff file-ok törlésére csak az admin jogosult, illetve minden felhasználó törölheti a saját feltöltéseit. Ugyanez igaz a kommentekre is. Ezt a feltöltő/commentelő és a bejelentkezett felhasználó email címének ellenőrzésével tartatja be a felület. A file-okat bárki letöltheti. 
+
+Feltöltés:
+
+Új CAFF feltöltésekor a kitöltendő form mezői validálásra kerülnek, és a feltöltést indító gomb mindaddig le van tiltva, ameddig minden mező nincs kitöltve (ugyanis mindegyik kötelezően kitöltendő). A CAFF file feltöltésekor az input mező csak .CAFF kiterjesztésű file-okat fogad el.
+
+
 # Tesztelés
 
 ## A Parser tesztelése
