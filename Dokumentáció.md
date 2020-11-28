@@ -115,7 +115,7 @@ Feltöltés:
 ## A frontend tesztelése
 
 A frontend tesztelésére az Angular beépített teszt keretrendszerét, a Jasmine-t használtuk. Az elkészült tesztek lefutását az alábbi ábrán tekinthetjük meg:
-
+![image](https://user-images.githubusercontent.com/37455584/100526672-72424580-31cb-11eb-9a8f-603403565551.png)
 A frontend fejlesztése közben a bug-ok, security-hotspotok és code-smellek elkerülése érdekében folyamatosan figyeltük a GitHub repository-nkhoz kapcsolt SonarCloud rendszer kimenetét, és javítottuk az esetleges hibákat. 
 A frontend tesztelésére kisebb hangsúlyt fektettünk, mint a backend, illetve a CAFF Parser tesztelésére, ugyanis a logika legnagyobb részének implementációja ezekben a komponensekben található. 
 
