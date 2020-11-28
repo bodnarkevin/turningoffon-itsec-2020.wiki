@@ -97,8 +97,8 @@ a backend DllImport segítségével használ a fájlok feldolgozására.
 ## A backend biztonsági funkciói
 
 A backend a parser-rel unmanaged memórián keresztül kommunikál. A feltöltött ```.caff``` fájlt bináris tömb formájában átadja a parser ```.so```-jának
-a parseToJson() függvényt használva. A függvény visszatérési értéke egy json string, ami a ```CAFF``` fájl információit tartalmaza 
-(```HEADER``` meg ```CREDITS``` blokk mezői, stb.) és a paraméterben átadott ```data``` tömböt feltölti a preview kép pixeleivel. 
+a ```parseToJson()``` függvényt használva. A függvény visszatérési értéke egy json string, ami a ```CAFF``` fájl információit tartalmaza 
+(```HEADER``` meg ```CREDITS``` blokk mezői, stb.) és a paraméterben átadott ```data``` tömböt feltölti a preview kép pixeleivel. A backend ebből előállítja a preview képet és feltölti azt a webshop oldalára. A ```parseToJson()``` isError boolean flag-e azt a célt szolgálja, hogy jelezze ha feldolgozás során valami hiba történt. Ilyenkor a függvény visszatérési értéke a parser által küldött hiba üzenet.
 
 ## A frontend biztonsági funkciói
 
