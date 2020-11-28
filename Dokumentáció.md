@@ -91,7 +91,14 @@ Különböző ellenőrzéseket implementáltunk e célból:
 * ```CAFF``` magic kulcsszó vizsgálata
 * multiline tag-ek vizsgálata a ```CIFF```-ben
 
+Amennyiben a ```CAFF``` fájl validálása sikertelen, a parser kivételt dob. A parser forráskódjából ```.so``` "shared library"-t fordítunk, amit
+a backend DllImport segítségével használ a fájlok feldolgozására.
+
 ## A backend biztonsági funkciói
+
+A backend a parser-rel unmanaged memórián keresztül kommunikál. A feltöltött ```.caff``` fájlt bináris tömb formájában átadja a parser ```.so```-jának
+a parseToJson() függvényt használva. A függvény visszatérési értéke egy json string, ami a ```CAFF``` fájl információit tartalmaza 
+(```HEADER``` meg ```CREDITS``` blokk mezői, stb.) és a paraméterben átadott ```data``` tömböt feltölti a preview kép pixeleivel. 
 
 ## A frontend biztonsági funkciói
 
