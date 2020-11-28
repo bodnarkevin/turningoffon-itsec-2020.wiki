@@ -42,20 +42,14 @@ Követelmények:
 
 ### Felhasználók kezelése
 A frontend egyik fő feladata a felhasználók által beírt adatok validálása, ezért a formokon a gombok mindaddig letiltva maradnak, ameddig a form minden mezője nem lesz valid. A mezőkön különböző validációkat alkalmaztunk: kötelező, email formátum, elvárt jelszó formátum, stb. Ezzel sikerült minimalizálni a _400 - Bad request_ válaszok előfordulását.
-Az oldal használatához bejelentkezés szükséges. A felhasználók biztonságos azonosítása érdekében az [angular-oauth2-oidc](https://www.npmjs.com/package/angular-oauth2-oidc) csomagot használtuk. A csomag használatával könnyen kezelhetővé vált a felhasználók azonosítása, bejelentkezett állapot megállapítása és a bejelentkezés utáni tokenkezelés: ha van érvényes token, akkor a felhasználó be van jelentkezve, ez a token sokáig megtartja az érvényességét. Amennyiben a token lejárt, és van egy _refreshToken_, akkor automatikusan megpróbálja az oauth beléptetni a felhasználót.
-Az oldalt használó felhasználók vagy általános felhasználók, vagy admin jogosultságú felhasználók. Az adminok elérnek olyan felületeket és funkciókat, amiket az általános felhasználók nem. Annak érdekében, hogy csak bejelentkezett felhasználók érjék el az oldalakat, illetve az oldalakat csak megfelelő jogosultsággal lehessen elérni, egy _route guard_ került implementálása. A route guard megvizsgálja, hogy be van-e jelentkezve a felhasználó, amennyiben nincs, úgy átirányít a bejelentkezés felületre. Ha be van jelentkezve és a bejelentkező felületre próbál navigálni a felhasználó, akkor átirányítjuk a _CAFF lista_ oldalra. Ha be van jelentkezve a felhasználó és az admin felületeket próbálja elérni, de nem admin jogosultságú, így egy _error_ oldalra irányítjuk. Végezetül, ha az előző esetek egyike se áll fenn, akkor engedjük az adott oldal elérését.
 
+Az oldal használatához bejelentkezés szükséges. A felhasználók biztonságos azonosítása érdekében az [angular-oauth2-oidc](https://www.npmjs.com/package/angular-oauth2-oidc) csomagot használtuk. A csomag használatával könnyen kezelhetővé vált a felhasználók azonosítása, bejelentkezett állapot megállapítása és a bejelentkezés utáni tokenkezelés: ha van érvényes token, akkor a felhasználó be van jelentkezve, ez a token sokáig megtartja az érvényességét. Amennyiben a token lejárt, és van egy _refreshToken_, akkor automatikusan megpróbálja az oauth beléptetni a felhasználót.
+
+Az oldalt használó felhasználók vagy általános felhasználók, vagy admin jogosultságú felhasználók. Az adminok elérnek olyan felületeket, amiket az általános felhasználók nem. Annak érdekében, hogy csak bejelentkezett felhasználók érjék el az oldalakat, illetve az oldalakat csak megfelelő jogosultsággal lehessen elérni, egy _route guard_ került implementálása. A route guard megvizsgálja, hogy be van-e jelentkezve a felhasználó, amennyiben nincs, úgy átirányít a bejelentkezés felületre. Ha be van jelentkezve és a bejelentkező felületre próbál navigálni a felhasználó, akkor átirányítjuk a _CAFF lista_ oldalra. Ha be van jelentkezve a felhasználó és az admin felületeket próbálja elérni, de nem admin jogosultságú, így egy _error_ oldalra irányítjuk. Végezetül, ha az előző esetek egyike se áll fenn, akkor engedjük az adott oldal elérését.
+
+Különböző funkciók szintén jogosultsághoz vannak kötve, pl.: felhasználónak admin jogosultság beállítása, (_users_) menü megjelenítése, stb. Annak meghatározása, hogy az ezekhez tartozó felületi elemek megjelennek-e, az oauth2 felhasználásával történik. Az ouath2 biztosít a felhasználóról egy profilt, mely tartalmazza a felhasználó szerepkörét.
 
 ### CAFF fájlok kezelése
-
-Részletes nézetben szerkesztés, törlés
-
-Az oldalt használók vagy általános felhasználók, vagy admin jogosultságú felhasználók lehetnek, azonban a caff file-ok törlésére csak az admin jogosult, illetve minden felhasználó törölheti a saját feltöltéseit. Ugyanez igaz a kommentekre is. Ezt a feltöltő/commentelő és a bejelentkezett felhasználó email címének ellenőrzésével tartatja be a felület. A file-okat bárki letöltheti. 
-
-Feltöltés:
-
-Új CAFF feltöltésekor a kitöltendő form mezői validálásra kerülnek, és a feltöltést indító gomb mindaddig le van tiltva, ameddig minden mező nincs kitöltve (ugyanis mindegyik kötelezően kitöltendő). A CAFF file feltöltésekor az input mező csak .CAFF kiterjesztésű file-okat fogad el.
-
 
 # Tesztelés
 
