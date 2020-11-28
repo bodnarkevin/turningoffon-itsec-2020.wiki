@@ -83,7 +83,13 @@ A rendszer struktúrája
 ## Parser biztonsági funkciói
 
 A Parser-nek a ```.caff``` fájl beolvasásán és feldolgozásán kívül a fájl validálása is a feladatai közzé tartozik.
-Különböző ellenőrzéseket implementáltunk, hogy a 
+Különböző ellenőrzéseket implementáltunk e célból:
+* Egynél több ```CAFF_HEADER``` vagy ```CAFF_CREDITS``` vizsgálata a fájlban
+* Nem megfelelő ```CAFF``` blokk azonosító felismerése
+* ```CAFF_HEADER```-ben megadott animációk száma megegyezik-e a beolvasott animáció blokkok számával?
+* ```CAFF_CREDITS```-ben megadott létrehozási dátum jól formált-e?
+* ```CAFF``` magic kulcsszó vizsgálata
+* multiline tag-ek vizsgálata a ```CIFF```-ben
 
 ## A backend biztonsági funkciói
 
