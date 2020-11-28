@@ -41,8 +41,9 @@ Követelmények:
 ## A frontend biztonsági funkciói
 
 ### Felhasználók kezelése
+A frontend egyik fő feladata a felhasználók által beírt adatok validálása, ezért a formokon a gombok mindaddig letiltva maradnak, ameddig a form minden mezője nem lesz valid. A mezőkön különböző validációkat alkalmaztunk: kötelező, email formátum, elvárt jelszó formátum, stb. Ezzel sikerült minimalizálni a '400 - Bad request' válaszok előfordulását.
+Az oldal használatához bejelentkezés szükséges. A felhasználók biztonságos azonosítása érdekében az [angular-oauth2-oidc](https://www.npmjs.com/package/angular-oauth2-oidc) csomagot használtuk. A csomag használatával könnyen elérhetővé vált
 
-A felhasználók biztonságos azonosítása érdekében az [angular-oauth2-oidc](https://www.npmjs.com/package/angular-oauth2-oidc) csomagot használtuk.
 
 ### CAFF fájlok kezelése
 
