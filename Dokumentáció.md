@@ -82,6 +82,9 @@ A rendszer struktúrája
 
 ## Parser biztonsági funkciói
 
+A Parser-nek a ```.caff``` fájl beolvasásán és feldolgozásán kívül a fájl validálása is a feladatai közzé tartozik.
+Különböző ellenőrzéseket implementáltunk, hogy a 
+
 ## A backend biztonsági funkciói
 
 ## A frontend biztonsági funkciói
@@ -109,6 +112,9 @@ Feltöltés:
 # Tesztelés
 
 ## A Parser tesztelése
+
+A Parser teszteléséhez Valgrind tool-t használunk. Az Azure pipeline is be van kötve a tool, hogy folyamatosan tudjuk ellenőrizni a parser-t memória debug és memóriaszivárgás szempontból.
+![image](https://user-images.githubusercontent.com/49301621/100526864-5cce1b00-31cd-11eb-977a-57161e55daf9.png)
 
 ## A backend tesztelése
 
