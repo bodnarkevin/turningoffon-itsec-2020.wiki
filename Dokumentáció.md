@@ -157,6 +157,11 @@ a release szerverekre.
 * Frontend pipeline: [![Build Status](https://dev.azure.com/bodnarkevin/Caffly/_apis/build/status/Frontend?branchName=master)](https://dev.azure.com/bodnarkevin/Caffly/_build/latest?definitionId=26&branchName=master)
 * Backend pipeline: [![Build Status](https://dev.azure.com/bodnarkevin/Caffly/_apis/build/status/Backend?branchName=master)](https://dev.azure.com/bodnarkevin/Caffly/_build/latest?definitionId=25&branchName=master)
 
+# Swagger
+A backend publikál egy swagger oldalt, ahol a végpontjai vannak felsololva. A végpontokat lenyitva információt ad azoknak paramétereiről és a válaszainak struktúrájáról. Lehetőség van a swagger oldalon kipróbálni az api hívásokat, a frontend telepítése nélkül. Ez megkönnyíti a frontend független fejlesztését a backendtől.
+
+[Swagger oldal](https://api-caffly.azurewebsites.net/swagger)
+
 # Tesztelés
 
 ## A Parser tesztelése
