@@ -77,6 +77,9 @@ A rendszer struktúrája
 
 ![Image](https://raw.githubusercontent.com/bodnarkevin/turningoffon-itsec-2020/master/docs/images/system_architecture.png)
 
+# Adatbázis felépítése
+
+![MicrosoftTeams-image (2)](https://user-images.githubusercontent.com/37455584/100551604-08d13e00-3282-11eb-91a1-1f68f061b362.png)
 
 # Biztonsági funkciók
 
