@@ -128,6 +128,10 @@ Egy *Admin* jogú felhasználó létrejön a szerver első indulásakor, melynek
 
 A szerveren egy kérés beérkezésekor annak eldöntésére, hogy milyen szintű felhasználó indította azt, a bejelentkezéskor kiállított *Access Token*-ben található ```role``` claim szolgál, mely tartalmazza a felhasználó szerepköreit (esetünkben csak egy definiált *Admin* szerepkör van, ennek hiánya jelenti az alap szintű felhasználót, de ennek további bővítése könnyen lehetséges).
 
+### Adatbázis Soft Delete és Auditálás
+
+Az adatbázis táblák definiálása során van lehetőség *soft delete* és *auditálási* mezők hozzáadására, melyek segítségével jobban lehet követni, hogy mely entitásokkal mikor mi történt, illetve az esetleges véletlen törölt adatok helyreállításában is komoly segítséget nyújthat. Jelenleg ezt alkalmazzuk a főbb tábláinkon: *Users*, *CaffItems*, *Comments*, ...
+
 ### Azure Blob Storage
 
 Az alkalmazás jellegéből kifolyóan aránylag sok nagyobb fájlal kell dolgoznia és kiszolgálnia. Ezek saját adatbázisban történő tárolása és kiszolgálása hosszútávon nem egy jól skálázható megoldás. Ennek megoldására az ```Azure Blob Storage``` -ot használjuk. Amikor egy felhasználó feltölt egy új fájlt az alkalmazásunkba, azt továbbküldjük az *Azure Blob Storage*-ba, ahol annak adunk egy egyedi nevet (*UUID.kiterjesztés* formában, melyet el is tárolunk). Amikor az adott fájlra szüksége van egy felhasználónak, annak csak az *Url*-jét adjuk vissza (melyet meg tudunk mondani anélkül, hogy kifelé külön kérést indítanánk) mely segítségével le tudja tölteni azt. Az alkalmazásunk kétféle fájltípust különböztet meg:
