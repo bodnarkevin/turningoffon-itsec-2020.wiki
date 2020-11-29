@@ -139,12 +139,20 @@ Különböző funkciók szintén jogosultsághoz vannak kötve, pl.: felhasznál
 
 Részletes nézetben szerkesztés, törlés
 
-Az oldalt használók vagy általános felhasználók, vagy admin jogosultságú felhasználók lehetnek, azonban a caff file-ok törlésére csak az admin jogosult, illetve minden felhasználó törölheti a saját feltöltéseit. Ugyanez igaz a kommentekre is. Ezt a feltöltő/commentelő és a bejelentkezett felhasználó email címének ellenőrzésével tartatja be a felület. A file-okat bárki letöltheti. 
+Az oldalt használók vagy általános felhasználók, vagy admin jogosultságú felhasználók lehetnek, azonban a caff file-ok törlésére csak az admin jogosult, illetve minden felhasználó törölheti a saját feltöltéseit. Ugyanez igaz a kommentekre is. Ezt a feltöltő/commentelő és a bejelentkezett felhasználó email címének ellenőrzésével tartatja be a felület. A file-okat bárki letöltheti.
 
 Feltöltés:
 
 Új CAFF feltöltésekor a kitöltendő form mezői validálásra kerülnek, és a feltöltést indító gomb mindaddig le van tiltva, ameddig minden mező nincs kitöltve (ugyanis mindegyik kötelezően kitöltendő). A CAFF file feltöltésekor az input mező csak .CAFF kiterjesztésű file-okat fogad el.
 
+
+# CI-CD
+
+A kódbázisunk folyamatos teszteléséhez, ellenőrzéséhez és publikálásához Azure Pipeline-okat használunk.
+Mindhárom fő komponensünkhöz (```Backend```, ```Frontend``` és ```Parser```) elkészítettünk egy-egy pipeline-t.
+A pipeline-okban található egy ```Build``` job, ami a forráskódban lévő fordítási hibák kiszürésére szolgál és lefuttatja a teszteket.
+Az összes pipeline-ba be van építve egy ```SonarCloud``` job is, ami a forráskódon statikus analizist végez. Ha ezen a két job-on sikeresen átmegy a pipeline akkor a kimenetüket feltelepíti
+a release szerverekre.
 
 # Tesztelés
 
