@@ -100,7 +100,7 @@ a backend DllImport segítségével használ a fájlok feldolgozására.
 
 Az oldal használatához szükség van egy felhasználóra, mivel minden végpont megköveteli az autentikációt, egyedüli kivétel maga a regisztrációs végpont. Ennek segítségével létrehozható egy új felhasználó a rendszerben, e-mail cím, jelszó és név megadása után. A jelszónak vannak minimális követelményei: minimum 8 karakter, legalább egy-egy kis- és nagybetű, illetve egy szám. Amíg ezek a követelmények nem teljesülnek, nem lehet regisztrálni.
 
-A felhasználók kezelésére és tárolására a beépített  ```ASP.NET Core Identity``` került felhasználásra, mely kész megoldást ad a jelszavak validálására, hashelésére és még sok másra, mely biztonsági szempontból is sokkal előnyösebb, mintha azokat nekünk kellett volna implementálni.
+A felhasználók kezelésére és tárolására a beépített ```ASP.NET Core Identity``` került felhasználásra, mely kész megoldást ad a jelszavak validálására, hashelésére és még sok másra, mely biztonsági szempontból is sokkal előnyösebb, mintha azokat nekünk kellett volna implementálni.
 
 ### Bejelentkezés és Autentikáció
 
@@ -130,7 +130,7 @@ A szerveren egy kérés beérkezésekor annak eldöntésére, hogy milyen szint�
 
 ### Adatbázis Soft Delete és Auditálás
 
-Az adatbázis táblák definiálása során van lehetőség *soft delete* és *auditálási* mezők hozzáadására, melyek segítségével jobban lehet követni, hogy mely entitásokkal mikor mi történt, illetve az esetleges véletlen törölt adatok helyreállításában is komoly segítséget nyújthat. Jelenleg ezt alkalmazzuk a főbb tábláinkon: *Users*, *CaffItems*, *Comments*, ...
+Az adatbázis táblák definiálása során van lehetőség *soft delete* és *auditálási* mezők hozzáadására, melyek segítségével jobban lehet követni, hogy mely entitásokkal mikor mi történt, illetve az esetlegesen véletlenül törölt adatok helyreállításában is komoly segítséget nyújthat. Jelenleg ezt alkalmazzuk a főbb tábláinkon: *Users*, *CaffItems*, *Comments*, ...
 
 ### Azure Blob Storage
 
