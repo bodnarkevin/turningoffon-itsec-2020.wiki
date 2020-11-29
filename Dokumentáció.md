@@ -96,6 +96,30 @@ a backend DllImport segítségével használ a fájlok feldolgozására.
 
 ## A backend biztonsági funkciói
 
+### Felhasználó regisztrálása
+
+Az oldal használatához szükség van egy felhasználóra, mivel minden végpont megköveteli az autentikációt, egyedüli kivétel maga a regisztrációs végpont. Ennek segítségével létrehozható egy új felhasználó a rendszerben, e-mail cím, jelszó és név megadása után. A jelszónak vannak minimális követelményei: minimum 8 karakter, legalább egy-egy kis- és nagybetű, illetve egy szám. Amíg ezek a követelmények nem teljesülnem, nem lehet regisztrálni.
+
+A felhasználók kezelésére és tárolására a beépített  ```ASP.NET Core Identity``` került felhasználásra, mely kész megoldást ad a jelszavak validálására, hashelésére és még sok másra, mely biztonsági szempontból is sokkal előnyösebb, mintha azokat nekünk kellett volna implementálni.
+
+### Bejelentkezés és Autentikáció
+
+Ahhoz hogy a végpontok hívásakor azonosítani lehessen a felhasználót, ```Bearer``` alapú autentikácót alkalmazunk. Minden kérés headerjében el kell küldeni egy ```JSON Web Token``` -t, melyet sikeres bejelentkezéskor állít ki a szerver a felhasználónak.
+
+A bejelentkezési végpontokat és tokenek kiállítását számunkra az [IdentityServer4](https://identityserver4.readthedocs.io/en/latest/) biztosítja, mely egy ```OpenID Connect``` és ```OAuth 2.0``` kompatibilis keretrendszer. Ennek segítségével az alkalmazásunkhoz szabványos módon lehet csatlakozni, mely megkönnyíti más alkalmazások integrációját. Jelenleg ezen szabványok ```Password Grant``` módját használjuk (a szabvány támogat modernebb és biztonságosabb átirányítás alapú módokat, de mivel jelenleg csak a saját kliensünknek biztosítunk autentikációt, ez nem jelent nagy problémát).
+
+Bejelentkezés során helyes felhasználónév és jelszó ellenében válaszként adunk egy ```Access Token``` -t és ```Refresh Token``` -t. Elsőt használhatjuk az említett kérések headerjében a különböző erőforrások hozzáféréséhez. Ez a token jellemzően rövidebb érvényességű (esetünkben az alapértelmezett 1 óra), mely lejárta után már nem lehet használni. Annak érdekében, hogy a felhasználót ne kelljen újra belépésre kérni, és a belépési adatait se kelljen a kliensnek közvetlen tárolnia, a *Refresh Token* segítségével kérhet a háttérben egy friss *Access Token* -t. Ennek a tokennek az érvényessége jóval hosszabb (esetünkben az alapértelmezett 30 nap), így ezt a kliens eltárolhatja és később is felhasználhatja anélkül, hogy közvetlen tudnia kellene a felhasználó belépési adatait. Azonban fontos hogy ehhez a tokenhez mások ne jussanak hozzá, mert azzal hozzáférhetővé válik a felhasználó fiókja.
+
+A felhasználók jelszavai ellen történő támadások védelme érdekében a rendszer 5 sikertelen bejelentkezési kísérlet esetén 5 percig nem enged újabb bejelentkezési kísérletet tenni (erről közvetlenül nem történik külön hibajelzés, csak az általános hiba). A kizárás lejárta után, újra lehetséges a bejelentkezés. Ezt a viselkedést is az *ASP&#46;NET Identity Core* és *IdentityServer4* közösen beépítetten adják, mely könnyen átkonfigurálható.
+
+### Jelszó változtatás
+
+
+
+### Role
+
+### Parser intergrálása
+
 A backend a parser-rel unmanaged memórián keresztül kommunikál. A feltöltött ```.caff``` fájlt bináris tömb formájában átadja a parser ```.so```-jának
 a ```parseToJson()``` függvényt használva. A függvény visszatérési értéke egy json string, ami a ```CAFF``` fájl információit tartalmaza 
 (```HEADER``` meg ```CREDITS``` blokk mezői, stb.) és a paraméterben átadott ```data``` tömböt feltölti a preview kép pixeleivel. A backend ebből előállítja a preview képet és feltölti azt a webshop oldalára. A ```parseToJson()``` isError boolean flag-e azt a célt szolgálja, hogy jelezze ha feldolgozás során valami hiba történt. Ilyenkor a függvény visszatérési értéke a parser által küldött hiba üzenet, amit a backend képes feldolgozni és továbbítani a frontend-nek.
