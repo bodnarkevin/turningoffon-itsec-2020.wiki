@@ -204,7 +204,8 @@ A Parser teszteléséhez Valgrind tool-t használunk. Az Azure pipeline is be va
 ### AFL
 A Valgrind teszten kívül az AFL tool-t használtuk fuzz-olásra.
 
-![image](https://user-images.githubusercontent.com/49301621/100550347-ba1fa600-3279-11eb-980a-aaa5eceb3e38.png)
+* AFL kimenete ```1.caff``` fájl bemenetre:
+![image](https://user-images.githubusercontent.com/49301621/100551081-e2f66a00-327e-11eb-9a6c-4dcadbee07c4.png)
 
 ## A backend tesztelése
 
