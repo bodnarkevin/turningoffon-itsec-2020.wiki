@@ -108,17 +108,47 @@ Ahhoz hogy a végpontok hívásakor azonosítani lehessen a felhasználót, ```B
 
 A bejelentkezési végpontokat és tokenek kiállítását számunkra az [IdentityServer4](https://identityserver4.readthedocs.io/en/latest/) biztosítja, mely egy ```OpenID Connect``` és ```OAuth 2.0``` kompatibilis keretrendszer. Ennek segítségével az alkalmazásunkhoz szabványos módon lehet csatlakozni, mely megkönnyíti más alkalmazások integrációját. Jelenleg ezen szabványok ```Password Grant``` módját használjuk (a szabvány támogat modernebb és biztonságosabb átirányítás alapú módokat, de mivel jelenleg csak a saját kliensünknek biztosítunk autentikációt, ez nem jelent nagy problémát).
 
-Bejelentkezés során helyes felhasználónév és jelszó ellenében válaszként adunk egy ```Access Token``` -t és ```Refresh Token``` -t. Elsőt használhatjuk az említett kérések headerjében a különböző erőforrások hozzáféréséhez. Ez a token jellemzően rövidebb érvényességű (esetünkben az alapértelmezett 1 óra), mely lejárta után már nem lehet használni. Annak érdekében, hogy a felhasználót ne kelljen újra belépésre kérni, és a belépési adatait se kelljen a kliensnek közvetlen tárolnia, a *Refresh Token* segítségével kérhet a háttérben egy friss *Access Token* -t. Ennek a tokennek az érvényessége jóval hosszabb (esetünkben az alapértelmezett 30 nap), így ezt a kliens eltárolhatja és később is felhasználhatja anélkül, hogy közvetlen tudnia kellene a felhasználó belépési adatait. Azonban fontos hogy ehhez a tokenhez mások ne jussanak hozzá, mert azzal hozzáférhetővé válik a felhasználó fiókja.
+Bejelentkezés során helyes felhasználónév és jelszó ellenében válaszként kapunk egy ```Access Token``` -t és ```Refresh Token``` -t. Elsőt használhatjuk az említett kérések headerjében a különböző erőforrások hozzáféréséhez. Ez a token jellemzően rövidebb érvényességű (esetünkben az alapértelmezett 1 óra), mely lejárta után már nem lehet használni. Annak érdekében, hogy a felhasználót ne kelljen újra belépésre kérni, és a belépési adatait se kelljen a kliensnek közvetlen tárolnia, a *Refresh Token* segítségével kérhet a háttérben egy friss *Access Token* -t. Ennek a tokennek az érvényessége jóval hosszabb (esetünkben az alapértelmezett 30 nap), így ezt a kliens eltárolhatja és később is felhasználhatja anélkül, hogy közvetlen tudnia kellene a felhasználó belépési adatait. Azonban fontos hogy ehhez a tokenhez mások ne jussanak hozzá, mert azzal hozzáférhetővé válik a felhasználó fiókja.
 
 A felhasználók jelszavai ellen történő támadások védelme érdekében a rendszer 5 sikertelen bejelentkezési kísérlet esetén 5 percig nem enged újabb bejelentkezési kísérletet tenni (erről közvetlenül nem történik külön hibajelzés, csak az általános hiba). A kizárás lejárta után, újra lehetséges a bejelentkezés. Ezt a viselkedést is az *ASP&#46;NET Identity Core* és *IdentityServer4* közösen beépítetten adják, mely könnyen átkonfigurálható.
 
 ### Jelszó változtatás
 
+Az alkalmazás felhasználóinak van lehetősége a jelszavukat megváltoztatni, azonban ehhez szükségük van az eredeti jelszavukra, illetve egy olyan új jelszóra, mely a korábban említett követelményeknek megfelel. Az eredeti jelszó megkövetelése segít a bejelentkezve hagyott felhasználók fiókjainak védelmében.
 
+### Szerepkörök kezelése
 
-### Role
+Az alkalmazásunk jelenleg 2 különböző szerepkört különböztet meg: alapszintű felhasználók, illetve *Admin*-ok.
 
-### Parser intergrálása
+Új fiók létrehozásakor egy alapszintű felhasználót kapunk. Alapszintű jogokkal végezhetők főbb létrehozási műveleteket (új *CAFF* feltöltése, hozzászólás, ...), illetve azok módosítását is abban az esetben, ha az adott felhasználó által lettek létrehozva.
+
+*Admin* jogú felhasználókkal is végezhetőek az alapszintű műveletek, illetve további, minden erőforrásra vonatkozó módosítási műveletek is (minden *CAFF* módósítása és törlése, hozzászólások törlése, ...). Az Adminoknak továbbá van joga létező felhasználókat magasabb szerepkörre emelni.
+
+Egy *Admin* jogú felhasználó létrejön a szerver első indulásakor, melynek belépési adatait megadhatjuk a szerver konfigurációs fájljában. Később ennek a fióknak a segítségével létrehozhatunk több *Admin* jogú felhasználót is.
+
+A szerveren egy kérés beérkezésekor annak eldöntésére, hogy milyen szintű felhasználó indította azt, a bejelentkezéskor kiállított *Access Token*-ben található ```role``` claim szolgál, mely tartalmazza a felhasználó szerepköreit (esetünkben csak egy definiált *Admin* szerepkör van, ennek hiánya jelenti az alap szintű felhasználót, de ennek további bővítése könnyen lehetséges).
+
+### Azure Blob Storage
+
+Az alkalmazás jellegéből kifolyóan aránylag sok nagyobb fájlal kell dolgoznia és kiszolgálnia. Ezek saját adatbázisban történő tárolása és kiszolgálása hosszútávon nem egy jól skálázható megoldás. Ennek megoldására az ```Azure Blob Storage``` -ot használjuk. Amikor egy felhasználó feltölt egy új fájlt az alkalmazásunkba, azt továbbküldjük az *Azure Blob Storage*-ba, ahol annak adunk egy egyedi nevet (*UUID.kiterjesztés* formában, melyet el is tárolunk). Amikor az adott fájlra szüksége van egy felhasználónak, annak csak az *Url*-jét adjuk vissza (melyet meg tudunk mondani anélkül, hogy kifelé külön kérést indítanánk) mely segítségével le tudja tölteni azt. Az alkalmazásunk kétféle fájltípust különböztet meg:
+
+* **Előnézeti kép**: Elérésük publikus a link birtokában, mivel a kliens ezeket a képeket sokat használja és jeleníti meg.
+
+* **CAFF fájl**: Ezek elérése már nem lehetséges publikusan, csak egy, a backend által kiállított, rövid ideig érvényes *Url*-en. A hozzáférés ilyen szintű korlátozását az *[Azure SAS](https://docs.microsoft.com/hu-hu/azure/storage/common/storage-sas-overview) (Shared Access Signatures)* tokenek teszik lehetővé számunkra.
+
+### Azure Key Vault
+
+Az elkészült alkalmazás üzemeltetésekor a különböző titkos értékek eljuttatása és nyilvántartása mindig egy fontos szempont. Ezek kezelésére az ```Azure Key Vault``` -ot alkalmazzuk, melyben minden titkot létrehozhatunk, majd az azokhoz történő hozzáférést pontosan szabályozhatjuk. Ezen értékek tárolása történt ennek segítségével:
+
+* *Database Connection String*
+* *JWT Signature Certificate*
+* *Azure Blob Storage Key*
+
+### Azure App service
+
+Az alkalmazásunk jelenleg egy ```Azure App Service``` -ben fut, melyen keresztül azt bárki elérheti. Az *Azure Key Vault*-ban tárolt értékek így könnyen biztosíthatók számára, mivel adhatunk direkt az alkalmazásnak hozzáférést. Továbbá az alkalmazás biztonságosan elérhető egy teljes értékű *https* kapcsolaton keresztül, melynek a tanúsítványáról az *Azure* gondoskodik, de saját tanúsítvány importálására is van lehetőség, ha szükséges.
+
+### Parser intergrálás
 
 A backend a parser-rel unmanaged memórián keresztül kommunikál. A feltöltött ```.caff``` fájlt bináris tömb formájában átadja a parser ```.so```-jának
 a ```parseToJson()``` függvényt használva. A függvény visszatérési értéke egy json string, ami a ```CAFF``` fájl információit tartalmaza 
