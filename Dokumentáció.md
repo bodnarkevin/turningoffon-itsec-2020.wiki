@@ -91,7 +91,7 @@ Különböző ellenőrzéseket implementáltunk e célból:
 * ```CAFF``` magic kulcsszó vizsgálata
 * multiline tag-ek vizsgálata a ```CIFF```-ben
 
-Amennyiben a ```CAFF``` fájl validálása sikertelen, a parser kivételt dob. A parser forráskódjából ```.so``` "shared library"-t fordítunk, amit
+Amennyiben a ```CAFF``` fájl validálása sikertelen, a parser kivételt dob. A parser forráskódjából egy ```.so``` "shared library"-t fordítunk, amit
 a backend DllImport segítségével használ a fájlok feldolgozására.
 
 ## A backend biztonsági funkciói
