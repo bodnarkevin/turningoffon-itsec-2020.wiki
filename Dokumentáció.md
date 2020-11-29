@@ -131,7 +131,7 @@ A Parser teszteléséhez Valgrind tool-t használunk. Az Azure pipeline is be va
 
 ## A backend tesztelése
 
-A backend tesztelésére unit teszteket írtunk. A tesztek kimenete az lábbi képernyőképen látható.
+A backend serviceinek legfontosabb metódusaihoz unit teszteket írtunk. A tesztek kimenete az lábbi képernyőképen látható.
 ![image](https://user-images.githubusercontent.com/37455584/100537742-448ce900-322b-11eb-93cb-f3bd33eec7b4.png)
 
 ## A frontend tesztelése
