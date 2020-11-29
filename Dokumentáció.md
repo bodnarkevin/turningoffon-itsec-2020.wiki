@@ -145,7 +145,6 @@ Feltöltés:
 
 Új CAFF feltöltésekor a kitöltendő form mezői validálásra kerülnek, és a feltöltést indító gomb mindaddig le van tiltva, ameddig minden mező nincs kitöltve (ugyanis mindegyik kötelezően kitöltendő). A CAFF file feltöltésekor az input mező csak .CAFF kiterjesztésű file-okat fogad el.
 
-
 # CI-CD
 
 A kódbázisunk folyamatos teszteléséhez, ellenőrzéséhez és publikálásához Azure Pipeline-okat használunk.
@@ -153,6 +152,10 @@ Mindhárom fő komponensünkhöz (```Backend```, ```Frontend``` és ```Parser```
 A pipeline-okban található egy ```Build``` job, ami a forráskódban lévő fordítási hibák kiszürésére szolgál és lefuttatja a teszteket.
 Az összes pipeline-ba be van építve egy ```SonarCloud``` job is, ami a forráskódon statikus analizist végez. Ha ezen a két job-on sikeresen átmegy a pipeline akkor a kimenetüket feltelepíti
 a release szerverekre.
+
+* Parser pipeline: [![Build Status](https://dev.azure.com/bodnarkevin/Caffly/_apis/build/status/Parser?branchName=master)](https://dev.azure.com/bodnarkevin/Caffly/_build/latest?definitionId=24&branchName=master)
+* Frontend pipeline: [![Build Status](https://dev.azure.com/bodnarkevin/Caffly/_apis/build/status/Frontend?branchName=master)](https://dev.azure.com/bodnarkevin/Caffly/_build/latest?definitionId=26&branchName=master)
+* Backend pipeline: [![Build Status](https://dev.azure.com/bodnarkevin/Caffly/_apis/build/status/Backend?branchName=master)](https://dev.azure.com/bodnarkevin/Caffly/_build/latest?definitionId=25&branchName=master)
 
 # Tesztelés
 
