@@ -98,7 +98,7 @@ a backend DllImport segítségével használ a fájlok feldolgozására.
 
 ### Felhasználó regisztrálása
 
-Az oldal használatához szükség van egy felhasználóra, mivel minden végpont megköveteli az autentikációt, egyedüli kivétel maga a regisztrációs végpont. Ennek segítségével létrehozható egy új felhasználó a rendszerben, e-mail cím, jelszó és név megadása után. A jelszónak vannak minimális követelményei: minimum 8 karakter, legalább egy-egy kis- és nagybetű, illetve egy szám. Amíg ezek a követelmények nem teljesülnem, nem lehet regisztrálni.
+Az oldal használatához szükség van egy felhasználóra, mivel minden végpont megköveteli az autentikációt, egyedüli kivétel maga a regisztrációs végpont. Ennek segítségével létrehozható egy új felhasználó a rendszerben, e-mail cím, jelszó és név megadása után. A jelszónak vannak minimális követelményei: minimum 8 karakter, legalább egy-egy kis- és nagybetű, illetve egy szám. Amíg ezek a követelmények nem teljesülnek, nem lehet regisztrálni.
 
 A felhasználók kezelésére és tárolására a beépített  ```ASP.NET Core Identity``` került felhasználásra, mely kész megoldást ad a jelszavak validálására, hashelésére és még sok másra, mely biztonsági szempontból is sokkal előnyösebb, mintha azokat nekünk kellett volna implementálni.
 
@@ -169,12 +169,28 @@ Különböző funkciók szintén jogosultsághoz vannak kötve, pl.: felhasznál
 
 Részletes nézetben szerkesztés, törlés
 
-Az oldalt használók vagy általános felhasználók, vagy admin jogosultságú felhasználók lehetnek, azonban a caff file-ok törlésére csak az admin jogosult, illetve minden felhasználó törölheti a saját feltöltéseit. Ugyanez igaz a kommentekre is. Ezt a feltöltő/commentelő és a bejelentkezett felhasználó email címének ellenőrzésével tartatja be a felület. A file-okat bárki letöltheti. 
+Az oldalt használók vagy általános felhasználók, vagy admin jogosultságú felhasználók lehetnek, azonban a caff file-ok törlésére csak az admin jogosult, illetve minden felhasználó törölheti a saját feltöltéseit. Ugyanez igaz a kommentekre is. Ezt a feltöltő/commentelő és a bejelentkezett felhasználó email címének ellenőrzésével tartatja be a felület. A file-okat bárki letöltheti.
 
 Feltöltés:
 
 Új CAFF feltöltésekor a kitöltendő form mezői validálásra kerülnek, és a feltöltést indító gomb mindaddig le van tiltva, ameddig minden mező nincs kitöltve (ugyanis mindegyik kötelezően kitöltendő). A CAFF file feltöltésekor az input mező csak .CAFF kiterjesztésű file-okat fogad el.
 
+# CI-CD
+
+A kódbázisunk folyamatos teszteléséhez, ellenőrzéséhez és publikálásához Azure Pipeline-okat használunk.
+Mindhárom fő komponensünkhöz (```Backend```, ```Frontend``` és ```Parser```) elkészítettünk egy-egy pipeline-t.
+A pipeline-okban található egy ```Build``` job, ami a forráskódban lévő fordítási hibák kiszürésére szolgál és lefuttatja a teszteket.
+Az összes pipeline-ba be van építve egy ```SonarCloud``` job is, ami a forráskódon statikus analizist végez. Ha ezen a két job-on sikeresen átmegy a pipeline akkor a kimenetüket feltelepíti
+a release szerverekre.
+
+* Parser pipeline: [![Build Status](https://dev.azure.com/bodnarkevin/Caffly/_apis/build/status/Parser?branchName=master)](https://dev.azure.com/bodnarkevin/Caffly/_build/latest?definitionId=24&branchName=master)
+* Frontend pipeline: [![Build Status](https://dev.azure.com/bodnarkevin/Caffly/_apis/build/status/Frontend?branchName=master)](https://dev.azure.com/bodnarkevin/Caffly/_build/latest?definitionId=26&branchName=master)
+* Backend pipeline: [![Build Status](https://dev.azure.com/bodnarkevin/Caffly/_apis/build/status/Backend?branchName=master)](https://dev.azure.com/bodnarkevin/Caffly/_build/latest?definitionId=25&branchName=master)
+
+# Swagger
+A backend publikál egy swagger oldalt, ahol a végpontjai vannak felsololva. A végpontokat lenyitva információt ad azoknak paramétereiről és a válaszainak struktúrájáról. Lehetőség van a swagger oldalon kipróbálni az api hívásokat, a frontend telepítése nélkül. Ez megkönnyíti a frontend független fejlesztését a backendtől.
+
+[Swagger oldal](https://api-caffly.azurewebsites.net/swagger)
 
 # Tesztelés
 
