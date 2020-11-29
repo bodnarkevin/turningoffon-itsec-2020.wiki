@@ -196,9 +196,14 @@ A backend publikál egy swagger oldalt, ahol a végpontjai vannak felsololva. A 
 
 ## A Parser tesztelése
 
+### Valgrind
 A Parser teszteléséhez Valgrind tool-t használunk. Az Azure pipeline is be van kötve a tool, hogy folyamatosan tudjuk ellenőrizni a parser-t memória debug és memóriaszivárgás szempontból.
+
 ![image](https://user-images.githubusercontent.com/49301621/100526864-5cce1b00-31cd-11eb-977a-57161e55daf9.png)
+
+### AFL
 A Valgrind teszten kívül az AFL tool-t használtuk fuzz-olásra.
+
 ![image](https://user-images.githubusercontent.com/49301621/100550347-ba1fa600-3279-11eb-980a-aaa5eceb3e38.png)
 
 ## A backend tesztelése
