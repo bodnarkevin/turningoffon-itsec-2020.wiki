@@ -211,7 +211,7 @@ A Valgrind teszten kívül az AFL tool-t használtuk fuzz-olásra.
 * AFL kimenete ```1.caff``` fájl bemenetre:
 ![image](https://user-images.githubusercontent.com/49301621/100551081-e2f66a00-327e-11eb-9a6c-4dcadbee07c4.png)
 
-* AFL kimenete mind a három tesztelésre kapott caff fájlra:
+* AFL kimenete mind a három tesztelésre kapott caff fájlra (párhuzamos végrehajtással)
 ![MicrosoftTeams-image](https://user-images.githubusercontent.com/37455584/100551429-b5122500-3280-11eb-999e-6c4476f5152d.png)
 
 ## A backend tesztelése
