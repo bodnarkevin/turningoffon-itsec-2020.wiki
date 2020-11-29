@@ -98,7 +98,7 @@ a backend DllImport segítségével használ a fájlok feldolgozására.
 
 ### Felhasználó regisztrálása
 
-Az oldal használatához szükség van egy felhasználóra, mivel minden végpont megköveteli az autentikációt, egyedüli kivétel maga a regisztrációs végpont. Ennek segítségével létrehozható egy új felhasználó a rendszerben, e-mail cím, jelszó és név megadása után. A jelszónak vannak minimális követelményei: minimum 8 karakter, legalább egy-egy kis- és nagybetű, illetve egy szám. Amíg ezek a követelmények nem teljesülnem, nem lehet regisztrálni.
+Az oldal használatához szükség van egy felhasználóra, mivel minden végpont megköveteli az autentikációt, egyedüli kivétel maga a regisztrációs végpont. Ennek segítségével létrehozható egy új felhasználó a rendszerben, e-mail cím, jelszó és név megadása után. A jelszónak vannak minimális követelményei: minimum 8 karakter, legalább egy-egy kis- és nagybetű, illetve egy szám. Amíg ezek a követelmények nem teljesülnek, nem lehet regisztrálni.
 
 A felhasználók kezelésére és tárolására a beépített  ```ASP.NET Core Identity``` került felhasználásra, mely kész megoldást ad a jelszavak validálására, hashelésére és még sok másra, mely biztonsági szempontból is sokkal előnyösebb, mintha azokat nekünk kellett volna implementálni.
 
